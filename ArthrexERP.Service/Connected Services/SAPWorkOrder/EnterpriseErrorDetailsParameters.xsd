@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:ep="http://xmlns.arthrex.com/InfrastructureServiceLibrary/ErrorParameters/V1" elementFormDefault="qualified" targetNamespace="http://xmlns.arthrex.com/InfrastructureServiceLibrary/ErrorParameters/V1" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="ErrorParameters" type="ep:ErrorParametersType" />
+  <xsd:complexType name="ErrorParametersType">
+    <xsd:sequence>
+      <xsd:element name="compositeName" type="xsd:string" />
+      <xsd:element name="compositeInstanceId" type="xsd:string" />
+      <xsd:element name="errorCode" type="xsd:string" />
+      <xsd:element name="errorDescription" type="xsd:string" />
+      <xsd:element name="errorText" type="xsd:string" />
+      <xsd:element name="faultType" type="xsd:string" />
+      <xsd:element name="messageDateTime" type="xsd:dateTime" />
+      <xsd:element name="messageData" type="xsd:string" />
+      <xsd:element name="userMessage" type="xsd:string" />
+      <xsd:element name="sendBusinessNotification" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

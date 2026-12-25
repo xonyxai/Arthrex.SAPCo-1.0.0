@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:tns="http://xmlns.arthrex.com/SIPWorkOrderDetailServices/schema" elementFormDefault="qualified" targetNamespace="http://xmlns.arthrex.com/SIPWorkOrderDetailServices/schema" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="WorkOrderRequest">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element maxOccurs="1" name="WorkOrderNumber" type="xsd:string" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="WorkOrderResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="Response" type="tns:ResponseType" />
+        <xsd:element name="WorkOrderDetail" type="tns:WorkOrderDetailType" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="ResponseType">
+    <xsd:sequence>
+      <xsd:element name="Status" type="xsd:string" />
+      <xsd:element name="StatusDetail" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="WorkOrderDetailType">
+    <xsd:sequence>
+      <xsd:element name="OrderNumber" type="xsd:string" />
+      <xsd:element name="ProductionPlant" type="xsd:string" />
+      <xsd:element name="Material" type="xsd:string" />
+      <xsd:element name="StartDate" type="xsd:string" />
+      <xsd:element name="FinishDate" type="xsd:string" />
+      <xsd:element name="TargetQuantity" type="xsd:decimal" />
+      <xsd:element name="Unit" type="xsd:string" />
+      <xsd:element name="MaterialText" type="xsd:string" />
+      <xsd:element name="Batch" type="xsd:string" />
+      <xsd:element name="ConfirmedQuantity" type="xsd:decimal" />
+      <xsd:element name="StorageLocation" type="xsd:string" />
+      <xsd:element name="OrderType" type="xsd:string" />
+      <xsd:element name="WorkOrderStatus" type="xsd:string" />
+      <xsd:element name="Operations">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="Operation" type="tns:OperationType" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OperationType">
+    <xsd:sequence>
+      <xsd:element name="OpNumber" type="xsd:string" />
+      <xsd:element name="OpRuntime" type="xsd:decimal" />
+      <xsd:element name="OpShortText" type="xsd:string" />
+      <xsd:element name="OpConfirmedQty" type="xsd:decimal" />
+      <xsd:element name="OpCrewSize" type="xsd:decimal" />
+      <xsd:element name="OpSetupTime" type="xsd:decimal" />
+      <xsd:element name="OpMCT" type="xsd:decimal" />
+      <xsd:element name="OpLabor" type="xsd:decimal" />
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

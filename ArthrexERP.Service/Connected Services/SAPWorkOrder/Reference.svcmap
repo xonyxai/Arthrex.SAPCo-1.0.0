@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="647292bb-e7a8-4a8c-89cd-319c27ecfd63" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://ame-soa-tap01.arthrex.local:7022/soa-infra/services/WorkOrder/GetWorkOrderDetailSIPReqABCSImpl/getworkorderdetailsipreqabcsimpl_client_ep?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="WorkOrderDetails.xsd" MetadataType="Schema" ID="bc46115a-f21f-4915-9695-06373dcd7e9d" SourceId="1" SourceUrl="http://ame-soa-tap01.arthrex.local:7022/soa-infra/services/WorkOrder/GetWorkOrderDetailSIPReqABCSImpl/getworkorderdetailsipreqabcsimpl_client_ep?XSD=../Schemas/WorkOrderDetails.xsd" />
+    <MetadataFile FileName="EnterpriseErrorDetailsParameters.xsd" MetadataType="Schema" ID="621a8e40-6f33-457a-b139-b2b7e612ad64" SourceId="1" SourceUrl="http://ame-soa-tap01.arthrex.local:7022/soa-infra/services/WorkOrder/GetWorkOrderDetailSIPReqABCSImpl/apps/EnterpriseComponents/Common/InfrastructureServices/V1/schemas/EnterpriseErrorDetailsParameters.xsd" />
+    <MetadataFile FileName="GetWorkOrderDetailSIPReqABCSImpl.wsdl" MetadataType="Wsdl" ID="7969efc2-d296-4e4b-863d-90101c00bbb1" SourceId="1" SourceUrl="http://ame-soa-tap01.arthrex.local:7022/soa-infra/services/WorkOrder/GetWorkOrderDetailSIPReqABCSImpl/getworkorderdetailsipreqabcsimpl_client_ep?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
