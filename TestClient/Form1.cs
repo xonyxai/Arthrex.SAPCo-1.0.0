@@ -112,7 +112,7 @@ namespace TestClient
 
             _sapConnector.OpenSession();
 
-            _sapConnector.GetStockSLocBin("1200", "P10-0068-02");
+            var stockList  = _sapConnector.GetStockSLocBin();
 
             _sapConnector.CloseSession();
 

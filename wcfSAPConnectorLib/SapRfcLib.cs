@@ -2545,8 +2545,9 @@ namespace wcfSAPConnectorLib
         /// <summary>
         /// Returns the stock status for a given material number.
         /// </summary>
-        public void GetStockSLocBin()
+        public StockStatusList GetStockSLocBin()
         {
+            StockStatusList stockList = null;
 
             try
             {
@@ -2564,6 +2565,8 @@ namespace wcfSAPConnectorLib
                 IRfcTable stockKeys = rfcCreateBapi.GetTable("STOCKKEY");
                 if(stockKeys.RowCount == 0)
                          throw new Exception("No warehouse stock found.");
+
+                stockList = new StockStatusList();
 
                 foreach (IRfcStructure stockKey in stockKeys)
                 {
@@ -2588,9 +2591,13 @@ namespace wcfSAPConnectorLib
                         decimal totalStock = detailRow.GetDecimal("STOCK");
                         decimal availableStock = detailRow.GetDecimal("AVAIL_STCK");
                         string uom = detailRow.GetString("BASE_UOM");
+
+                        stockList.Add(new StockStatusData { Material = material, Batch = batch, StorageLoc = storageLocation, Bin = storagebin, AvailableStock = availableStock.ToString(), Uom = uom });
+                    }
+                    
                        
                         // Process the retrieved stock details as needed
-                    }
+                    
                 }
 
                 RfcSessionManager.EndContext(_ecc);
@@ -2599,6 +2606,8 @@ namespace wcfSAPConnectorLib
             {
                 var msg = ex.Message;
             }
+
+            return stockList;
         }
         #endregion
 

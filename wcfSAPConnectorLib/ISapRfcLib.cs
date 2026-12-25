@@ -68,7 +68,7 @@ namespace wcfSAPConnectorLib
         string STOChange(string purchaseOrder, PODetailData[] orderItems);
 
         [OperationContract]
-        void GetStockSLocBin();
+        StockStatusList GetStockSLocBin();
 
         [OperationContract]
         string CreateDeliveryFromSTO(string poNumber);
@@ -264,12 +264,43 @@ namespace wcfSAPConnectorLib
 
         }
 
-        #endregion
-
-
-        #region Export Structures ...........................................................
+    #endregion
 
         [DataContract]
+        public class StockStatusData
+        {
+            [Description("Material Number")]
+            [DataMember]
+            public string Material { get; set; }
+
+            [Description("Batch Number")]
+            [DataMember]
+            public string Batch { get; set; }
+
+            [Description("Storage Location")]
+            [DataMember]
+            public string StorageLoc { get; set; }
+
+            [Description("Bin")]
+            [DataMember]
+            public string Bin { get; set; }
+
+            [Description("Available Stock")]
+            [DataMember]
+            public string AvailableStock { get; set; }
+
+            [Description("UOM")]
+            [DataMember]
+            public string Uom { get; set; }
+    }
+
+        [CollectionDataContract]
+        public class StockStatusList : List<StockStatusData> { }
+
+
+    #region Export Structures ...........................................................
+
+    [DataContract]
         public class BatchInfo
         {
             [Description("Material Number")]
